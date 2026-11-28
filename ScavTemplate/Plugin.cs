@@ -20,12 +20,12 @@ using CUCoreLib.Saving;
 
 namespace ModNamespace
 {
-    [BepInPlugin(ModGUID, ModName, ModVersion)]
+    [BepInPlugin(com.Cyberfur.Cyberfur's QOL, Cyberfur's QOL, 0.0.1)]
     [BepInDependency("net.cucorelib", BepInDependency.DependencyFlags.HardDependency)] 
     public class Plugin : BaseUnityPlugin
     {
-        public const string ModGUID = "com.yourName.modName";
-        public const string ModName = "My First Casualties: Unknown Mod"; // To change .dll name, change the name in vars.targets
+        public const string ModGUID = "com.Cyberfur.Cyberfur's QOL";
+        public const string ModName = "Cyberfur's QOL"; // To change .dll name, change the name in vars.targets
         public const string ModVersion = "1.0.0";
 
         internal static new ManualLogSource Logger;
@@ -45,7 +45,18 @@ namespace ModNamespace
 
         private void DoStuff()
         {
-            // Put anything you want to do on plugin load here. For example, you can register new content, add new data, or modify existing game behavior!
+         
+        RecipeRegistry.Register(new Recipe
+{
+    INT = 0,
+    category = Recipes.RecipeCategory.Materials,
+    result = new RecipeResult { id = "lumalgae", isLiquid = true, resultCondition = 10f },
+    items = new List<RecipeItem>
+    {
+        new RecipeItem(10f) { specificId = "water", isLiquid = true },
+        new RecipeItem(0.1f) { specificId = "lumalgae", isLiquid = true, destroyItem = false }
+    }
+});
         }
     }
 }
